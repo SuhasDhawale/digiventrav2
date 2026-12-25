@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { formatDate } from 'v0-cms/react'
+import { formatDate } from '@/lib/utils'
 
 export function PostCard({
   slug,
