@@ -27,7 +27,7 @@ export function PostCard({
             src={image}
             alt=""
             fill
-            sizes="(min-width: 1024px) 30vw, 100vw"
+            sizes="(min-width: 768px) 31vw, 100vw"
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
         )}

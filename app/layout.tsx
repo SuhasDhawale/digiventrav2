@@ -41,15 +41,18 @@ export const metadata: Metadata = {
     url: '/',
     title: 'Digiventra — We build digital dominance',
     description: site.description,
-    images: [{ url: '/images/og.png', width: 1200, height: 630, alt: 'Digiventra' }],
+    images: [{ url: '/images/og.jpg', width: 1200, height: 630, alt: 'Digiventra' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Digiventra — We build digital dominance',
     description: site.description,
-    images: ['/images/og.png'],
+    images: ['/images/og.jpg'],
   },
-  icons: { icon: site.logo, apple: site.logo },
+  icons: {
+    icon: [{ url: '/images/digiventra-icon.png', sizes: '64x64', type: 'image/png' }],
+    apple: [{ url: '/images/digiventra-apple.png', sizes: '180x180', type: 'image/png' }],
+  },
   generator: 'v0.app',
 }
 
@@ -66,6 +69,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en-IN"
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
       className={`${manrope.variable} ${syne.variable} bg-background`}
     >
       <body className="antialiased">

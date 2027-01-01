@@ -74,7 +74,7 @@ export default async function ContactPage({
               <iframe
                 title="Digiventra location on Google Maps"
                 src={`https://www.google.com/maps?q=${encodeURIComponent(`Shivalik Complex ${site.address.locality} ${site.address.region}`)}&output=embed`}
-                className="aspect-[4/3] w-full grayscale invert-[0.92] hue-rotate-180"
+                className="aspect-[4/3] w-full dark:grayscale dark:invert-[0.92] dark:hue-rotate-180"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />

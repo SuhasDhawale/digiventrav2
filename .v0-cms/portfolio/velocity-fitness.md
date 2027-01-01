@@ -3,7 +3,7 @@ title: A high-energy social media system for a fitness studio
 description: Concept content system with reels, carousels and a consistent visual identity.
 date: '2026-10-22'
 status: published
-image: /images/portfolio/velocity-fitness.png
+image: /images/portfolio/velocity-fitness.webp
 client: Velocity Fitness Studio (Demo)
 category: Social Media Marketing
 isDemo: true

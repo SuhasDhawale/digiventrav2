@@ -6,7 +6,7 @@ status: published
 tags:
   - SEO
   - Local business
-image: /images/blog/local-seo.png
+image: /images/blog/local-seo.webp
 category: SEO
 author: Digiventra Team
 readingMinutes: 6

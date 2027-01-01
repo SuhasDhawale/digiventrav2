@@ -6,7 +6,7 @@ status: published
 tags:
   - Instagram
   - Content
-image: /images/blog/instagram-plan.png
+image: /images/blog/instagram-plan.webp
 category: Social Media
 author: Digiventra Team
 readingMinutes: 5

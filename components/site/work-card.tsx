@@ -9,6 +9,7 @@ export function WorkCard({
   category,
   image,
   isDemo,
+  sizes = '(min-width: 1024px) 45vw, (min-width: 768px) 48vw, 100vw',
 }: {
   slug: string
   title: string
@@ -16,6 +17,7 @@ export function WorkCard({
   category: string
   image?: string
   isDemo: boolean
+  sizes?: string
 }) {
   return (
     <Link href={`/portfolio/${slug}`} className="group flex flex-col gap-5">
@@ -25,7 +27,7 @@ export function WorkCard({
             src={image}
             alt=""
             fill
-            sizes="(min-width: 1024px) 45vw, 100vw"
+            sizes={sizes}
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
         )}

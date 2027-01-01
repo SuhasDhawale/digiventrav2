@@ -8,10 +8,12 @@ export function CtaBand({
   title = 'Ready to take your business to the next level?',
   text = "Let's turn your ideas into a powerful digital experience.",
   whatsappMessage,
+  contactHref = '/contact',
 }: {
   title?: string
   text?: string
   whatsappMessage?: string
+  contactHref?: string
 }) {
   return (
     <section className="px-5 py-20 md:px-8 md:py-28">
@@ -29,7 +31,7 @@ export function CtaBand({
           </div>
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
             <TrackedLink
-              href="/contact"
+              href={contactHref}
               event="cta_click"
               eventLabel="cta_band_start"
               data-magnetic

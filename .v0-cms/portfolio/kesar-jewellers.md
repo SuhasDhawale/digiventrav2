@@ -3,7 +3,7 @@ title: A festive ad campaign for a family jeweller
 description: Concept campaign creatives for search, social and outdoor placements around the festive season.
 date: '2026-09-30'
 status: published
-image: /images/portfolio/kesar-jewellers.png
+image: /images/portfolio/kesar-jewellers.webp
 client: Kesar Jewellers (Demo)
 category: Advertising
 isDemo: true
