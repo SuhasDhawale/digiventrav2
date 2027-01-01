@@ -105,7 +105,7 @@ export function ConsentProvider({ children }: { children: React.ReactNode }) {
             <fieldset className="mt-4 flex flex-col gap-3 border-t border-border pt-4">
               <legend className="sr-only">Cookie preferences</legend>
               <label className="flex items-start gap-3 text-sm">
-                <input type="checkbox" checked disabled className="mt-1 accent-[#075bff]" />
+                <input type="checkbox" checked disabled className="mt-1 accent-[var(--primary)]" />
                 <span>
                   <strong className="font-semibold">Essential</strong>
                   <span className="block text-muted-foreground">
@@ -118,7 +118,7 @@ export function ConsentProvider({ children }: { children: React.ReactNode }) {
                   type="checkbox"
                   checked={draft.analytics}
                   onChange={(e) => setDraft((d) => ({ ...d, analytics: e.target.checked }))}
-                  className="mt-1 accent-[#075bff]"
+                  className="mt-1 accent-[var(--primary)]"
                 />
                 <span>
                   <strong className="font-semibold">Analytics</strong>
@@ -132,7 +132,7 @@ export function ConsentProvider({ children }: { children: React.ReactNode }) {
                   type="checkbox"
                   checked={draft.marketing}
                   onChange={(e) => setDraft((d) => ({ ...d, marketing: e.target.checked }))}
-                  className="mt-1 accent-[#075bff]"
+                  className="mt-1 accent-[var(--primary)]"
                 />
                 <span>
                   <strong className="font-semibold">Marketing</strong>

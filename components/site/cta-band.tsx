@@ -27,13 +27,13 @@ export function CtaBand({
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{text}</p>
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
             <TrackedLink
               href="/contact"
               event="cta_click"
               eventLabel="cta_band_start"
               data-magnetic
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 font-semibold text-primary-foreground transition-shadow hover:shadow-[0_0_40px_-6px_#075bff]"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 py-4 font-semibold text-primary-foreground transition-shadow hover:shadow-[0_0_40px_-6px_#075bff]"
             >
               Start Your Project <ArrowUpRight className="size-4" aria-hidden />
             </TrackedLink>
@@ -42,7 +42,7 @@ export function CtaBand({
               event="whatsapp_click"
               eventLabel="cta_band"
               data-magnetic
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-7 py-4 font-semibold transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-border px-7 py-4 font-semibold transition-colors hover:border-accent hover:text-accent"
             >
               <WhatsAppIcon className="size-5" /> WhatsApp Us
             </TrackedLink>

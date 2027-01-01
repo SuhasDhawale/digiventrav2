@@ -8,6 +8,7 @@ import { Menu, X } from 'lucide-react'
 import { mainNav, site, whatsappLink } from '@/lib/site'
 import { cn } from '@/lib/utils'
 import { TrackedLink } from './tracked-link'
+import { ThemeToggle } from './theme-toggle'
 import { WhatsAppIcon } from './brand-icons'
 
 export function SiteHeader() {
@@ -85,6 +86,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <TrackedLink
             href={whatsappLink()}
             event="whatsapp_click"

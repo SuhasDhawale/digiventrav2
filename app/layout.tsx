@@ -5,6 +5,7 @@ import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { WhatsAppFloat } from '@/components/site/whatsapp-float'
 import { ConsentProvider } from '@/components/site/consent'
+import { ThemeProvider } from '@/components/site/theme-provider'
 import { CustomCursor } from '@/components/site/custom-cursor'
 import { JsonLd } from '@/components/site/json-ld'
 import { organizationSchema } from '@/lib/schema'
@@ -53,27 +54,36 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#05060d',
-  colorScheme: 'dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f4f7fc' },
+    { media: '(prefers-color-scheme: dark)', color: '#05060d' },
+  ],
+  colorScheme: 'light dark',
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${manrope.variable} ${syne.variable} bg-background`}>
+    <html
+      lang="en-IN"
+      suppressHydrationWarning
+      className={`${manrope.variable} ${syne.variable} bg-background`}
+    >
       <body className="antialiased">
-        <ConsentProvider>
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
-          >
-            Skip to content
-          </a>
-          <SiteHeader />
-          <main id="main">{children}</main>
-          <SiteFooter />
-          <WhatsAppFloat />
-          <CustomCursor />
-        </ConsentProvider>
+        <ThemeProvider>
+          <ConsentProvider>
+            <a
+              href="#main"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+            >
+              Skip to content
+            </a>
+            <SiteHeader />
+            <main id="main">{children}</main>
+            <SiteFooter />
+            <WhatsAppFloat />
+            <CustomCursor />
+          </ConsentProvider>
+        </ThemeProvider>
         <JsonLd data={organizationSchema()} />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

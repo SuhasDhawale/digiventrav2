@@ -33,8 +33,42 @@
   --radius-xl: calc(var(--radius) * 1.4);
 }
 
-/* Palette: void #05060D, navy #0A1130, electric blue #075BFF, cyan #00D9FF, silver #DCE5F2 */
+/* Light theme: cool paper + deep navy ink, same electric blue / cyan brand hues */
 :root {
+  color-scheme: light;
+  --background: #f4f7fc;
+  --foreground: #0b1230;
+  --card: #ffffff;
+  --card-foreground: #0b1230;
+  --popover: #ffffff;
+  --popover-foreground: #0b1230;
+  --primary: #075bff;
+  --primary-foreground: #ffffff;
+  --secondary: #e7eefb;
+  --secondary-foreground: #0b1230;
+  --muted: #e9eff9;
+  --muted-foreground: #4c5a7a;
+  --accent: #0068c9;
+  --accent-foreground: #ffffff;
+  --signal: #6d28d9;
+  --destructive: #d92d48;
+  --border: rgb(11 18 48 / 0.12);
+  --input: rgb(11 18 48 / 0.18);
+  --ring: #0068c9;
+  --radius: 0.75rem;
+  --chrome-from: #0b1230;
+  --chrome-mid: #25335c;
+  --chrome-to: #5c6b8f;
+  --electric-from: #075bff;
+  --electric-to: #0086e8;
+  --grid-line: rgb(11 18 48 / 0.06);
+  --glass: rgb(255 255 255 / 0.78);
+  --hero-glow: rgb(7 91 255 / 0.1);
+}
+
+/* Dark theme: void #05060D, navy #0A1130, electric blue #075BFF, cyan #00D9FF, silver #DCE5F2 */
+.dark {
+  color-scheme: dark;
   --background: #05060d;
   --foreground: #dce5f2;
   --card: #0a1130;
@@ -54,7 +88,14 @@
   --border: rgb(220 229 242 / 0.1);
   --input: rgb(220 229 242 / 0.16);
   --ring: #00d9ff;
-  --radius: 0.75rem;
+  --chrome-from: #ffffff;
+  --chrome-mid: #dce5f2;
+  --chrome-to: #7d8aa6;
+  --electric-from: #075bff;
+  --electric-to: #00d9ff;
+  --grid-line: rgb(220 229 242 / 0.05);
+  --glass: rgb(10 17 48 / 0.55);
+  --hero-glow: rgb(7 91 255 / 0.22);
 }
 
 @layer base {
@@ -84,27 +125,30 @@
     font-family: var(--font-display);
   }
   .text-chrome {
-    background: linear-gradient(180deg, #ffffff 0%, #dce5f2 45%, #7d8aa6 100%);
+    background: linear-gradient(180deg, var(--chrome-from) 0%, var(--chrome-mid) 45%, var(--chrome-to) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
   .text-electric {
-    background: linear-gradient(90deg, #075bff, #00d9ff);
+    background: linear-gradient(90deg, var(--electric-from), var(--electric-to));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
   .grid-lines {
     background-image:
-      linear-gradient(rgb(220 229 242 / 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(220 229 242 / 0.05) 1px, transparent 1px);
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
     background-size: 64px 64px;
   }
   .glass {
-    background: rgb(10 17 48 / 0.55);
+    background: var(--glass);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
+  }
+  .hero-glow {
+    background: radial-gradient(60% 50% at 20% 0%, var(--hero-glow), transparent 70%);
   }
   .link-underline {
     background-image: linear-gradient(var(--accent), var(--accent));

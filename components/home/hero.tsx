@@ -10,7 +10,7 @@ export function Hero() {
     <section className="relative isolate overflow-hidden pb-20 pt-32 md:pb-28 md:pt-40 lg:pt-44">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_20%_0%,rgb(7_91_255/0.22),transparent_70%)]"
+        className="hero-glow pointer-events-none absolute inset-0 -z-10"
       />
       <div
         aria-hidden

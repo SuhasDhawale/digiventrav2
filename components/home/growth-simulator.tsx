@@ -68,7 +68,7 @@ export function GrowthSimulator() {
               max={4}
               value={presence}
               onChange={(e) => setPresence(Number(e.target.value))}
-              className="mt-4 w-full accent-[#00d9ff]"
+              className="mt-4 w-full accent-[var(--accent)]"
               aria-valuetext={['None', 'Very little', 'Some', 'Good', 'Strong'][presence]}
             />
             <div className="mt-2 flex justify-between text-xs text-muted-foreground">
