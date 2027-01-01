@@ -3,7 +3,7 @@ title: A local creator campaign for a new café
 description: Concept influencer campaign with micro-creators to launch a new café in the city.
 date: '2026-08-18'
 status: published
-image: /images/portfolio/urban-brew.png
+image: /images/portfolio/urban-brew.webp
 client: Urban Brew Café (Demo)
 category: Influencer Campaigns
 isDemo: true

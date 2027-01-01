@@ -6,7 +6,7 @@ status: published
 tags:
   - Website
   - Checklist
-image: /images/blog/website-checklist.png
+image: /images/blog/website-checklist.webp
 category: Website Development
 author: Digiventra Team
 readingMinutes: 4

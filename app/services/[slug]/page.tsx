@@ -54,7 +54,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       >
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
           <TrackedLink
-            href="/contact"
+            href={`/contact?service=${service.slug}`}
             event="cta_click"
             eventLabel={`service_${service.slug}`}
             className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 font-semibold text-primary-foreground"
@@ -193,7 +193,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <CtaBand whatsappMessage={service.whatsapp} />
+      <CtaBand whatsappMessage={service.whatsapp} contactHref={`/contact?service=${service.slug}`} />
     </>
   )
 }

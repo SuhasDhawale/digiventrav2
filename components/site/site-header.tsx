@@ -17,13 +17,34 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
+    let frame = 0
+    const update = () => {
+      frame = 0
+      setScrolled(window.scrollY > 24)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(frame)
+    }
   }, [])
 
   useEffect(() => setOpen(false), [pathname])
+
+  // Close the mobile drawer when the layout switches to the desktop header,
+  // otherwise its body scroll lock would stay active with no visible menu.
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const onChange = () => {
+      if (desktop.matches) setOpen(false)
+    }
+    desktop.addEventListener('change', onChange)
+    return () => desktop.removeEventListener('change', onChange)
+  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -49,7 +70,7 @@ export function SiteHeader() {
       )}
     >
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
-        <Link href="/" className="flex items-center gap-3" aria-label="Digiventra home">
+        <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-3" aria-label="Digiventra home">
           <Image
             src={site.logo}
             alt=""
@@ -129,6 +150,7 @@ export function SiteHeader() {
               <li key={item.href} className="border-b border-border">
                 <Link
                   href={item.href}
+                  onClick={() => setOpen(false)}
                   aria-current={isActive(item.href) ? 'page' : undefined}
                   className={cn(
                     'block py-4 font-display text-3xl font-semibold',
@@ -143,6 +165,7 @@ export function SiteHeader() {
           <div className="mt-8 flex flex-col gap-3">
             <Link
               href="/contact"
+              onClick={() => setOpen(false)}
               className="rounded-full bg-primary px-5 py-3.5 text-center font-semibold text-primary-foreground"
             >
               Start Your Project
@@ -151,6 +174,7 @@ export function SiteHeader() {
               href={whatsappLink()}
               event="whatsapp_click"
               eventLabel="mobile_menu"
+              onClick={() => setOpen(false)}
               className="flex items-center justify-center gap-2 rounded-full border border-border px-5 py-3.5 font-semibold"
             >
               <WhatsAppIcon className="size-5" /> Chat on WhatsApp

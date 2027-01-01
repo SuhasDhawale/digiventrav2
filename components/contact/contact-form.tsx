@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ArrowUpRight, CheckCircle2, Loader2 } from 'lucide-react'
 import { submitContact, type ContactState } from '@/app/contact/actions'
 import { budgetOptions, contactMethods, services } from '@/lib/services'
+import { site, whatsappLink } from '@/lib/site'
 import { track } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
@@ -50,6 +51,21 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
     'aria-invalid': e[name] ? true : undefined,
     'aria-describedby': e[name] ? `${name}-error` : undefined,
   })
+  const waFallback = [
+    'Hello Digiventra! I tried to send an enquiry on your website.',
+    v.name && `Name: ${v.name}`,
+    v.business && `Business: ${v.business}`,
+    v.service && `Service: ${v.service}`,
+    v.message && `Project: ${v.message}`,
+  ]
+    .filter(Boolean)
+    .join('\n')
+  // React 19 resets uncontrolled fields after an action; remounting with echoed
+  // values keeps every field (including selects and radios) intact on errors.
+  const formKey =
+    state.status === 'error'
+      ? JSON.stringify({ values: state.values ?? {}, errors: Object.keys(state.errors ?? {}) })
+      : 'initial'
 
   useEffect(() => {
     if (state.status === 'success') track('generate_lead', { form: 'contact' })
@@ -69,7 +85,12 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
   }
 
   return (
-    <form action={action} noValidate className="relative flex flex-col gap-5 rounded-2xl border border-border bg-card p-6 md:p-10">
+    <form
+      key={formKey}
+      action={action}
+      noValidate
+      className="relative flex flex-col gap-5 rounded-2xl border border-border bg-card p-6 md:p-10"
+    >
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="name" label="Full name" required error={e.name}>
           <input id="name" name="name" autoComplete="name" defaultValue={v.name} required className={inputClass} {...aria('name')} />
@@ -158,9 +179,29 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
       </div>
 
       {state.status === 'error' && state.message && (
-        <p role="alert" className="rounded-lg border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm">
-          {state.message}
-        </p>
+        <div role="alert" className="rounded-lg border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm">
+          <p>{state.message}</p>
+          {!state.errors && (
+            <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+              <a
+                href={whatsappLink(waFallback)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track('whatsapp_click', { label: 'contact_form_fallback' })}
+                className="font-semibold underline underline-offset-4"
+              >
+                Send on WhatsApp instead
+              </a>
+              <a
+                href={site.phoneHref}
+                onClick={() => track('phone_click', { label: 'contact_form_fallback' })}
+                className="font-semibold underline underline-offset-4"
+              >
+                Call {site.phoneDisplay}
+              </a>
+            </p>
+          )}
+        </div>
       )}
 
       <button

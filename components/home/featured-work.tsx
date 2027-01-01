@@ -30,6 +30,7 @@ export async function FeaturedWork() {
                 category={w.data.category}
                 image={w.data.image}
                 isDemo={w.data.isDemo}
+                sizes="(min-width: 1024px) 30vw, (min-width: 768px) 48vw, 100vw"
               />
             </Reveal>
           ))}

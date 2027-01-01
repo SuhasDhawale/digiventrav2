@@ -3,7 +3,7 @@ title: A fresh digital storefront for an organic food brand
 description: Concept website for a farm-to-home organic brand, designed to build trust and drive WhatsApp orders.
 date: '2026-11-10'
 status: published
-image: /images/portfolio/aarna-organics.png
+image: /images/portfolio/aarna-organics.webp
 client: Aarna Organics (Demo)
 category: Website Development
 isDemo: true
