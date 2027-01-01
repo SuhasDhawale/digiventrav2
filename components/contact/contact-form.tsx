@@ -45,6 +45,7 @@ function Field({
 export function ContactForm({ defaultService }: { defaultService?: string }) {
   const [state, action, pending] = useActionState(submitContact, initial)
   const e = state.errors ?? {}
+  const v = state.values ?? {}
   const aria = (name: string) => ({
     'aria-invalid': e[name] ? true : undefined,
     'aria-describedby': e[name] ? `${name}-error` : undefined,
@@ -71,19 +72,19 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
     <form action={action} noValidate className="relative flex flex-col gap-5 rounded-2xl border border-border bg-card p-6 md:p-10">
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="name" label="Full name" required error={e.name}>
-          <input id="name" name="name" autoComplete="name" required className={inputClass} {...aria('name')} />
+          <input id="name" name="name" autoComplete="name" defaultValue={v.name} required className={inputClass} {...aria('name')} />
         </Field>
         <Field id="business" label="Business name" error={e.business}>
-          <input id="business" name="business" autoComplete="organization" className={inputClass} {...aria('business')} />
+          <input id="business" name="business" autoComplete="organization" defaultValue={v.business} className={inputClass} {...aria('business')} />
         </Field>
         <Field id="phone" label="Phone number" required error={e.phone}>
-          <input id="phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="+91" required className={inputClass} {...aria('phone')} />
+          <input id="phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="+91" defaultValue={v.phone} required className={inputClass} {...aria('phone')} />
         </Field>
         <Field id="email" label="Email address" required error={e.email}>
-          <input id="email" name="email" type="email" autoComplete="email" required className={inputClass} {...aria('email')} />
+          <input id="email" name="email" type="email" autoComplete="email" defaultValue={v.email} required className={inputClass} {...aria('email')} />
         </Field>
         <Field id="service" label="Service required" required error={e.service}>
-          <select id="service" name="service" defaultValue={defaultService ?? ''} required className={inputClass} {...aria('service')}>
+          <select id="service" name="service" defaultValue={v.service ?? defaultService ?? ''} required className={inputClass} {...aria('service')}>
             <option value="" disabled>
               Choose a service
             </option>
@@ -94,7 +95,7 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
           </select>
         </Field>
         <Field id="budget" label="Budget range" required error={e.budget}>
-          <select id="budget" name="budget" defaultValue="" required className={inputClass} {...aria('budget')}>
+          <select id="budget" name="budget" defaultValue={v.budget ?? ''} required className={inputClass} {...aria('budget')}>
             <option value="" disabled>
               Choose a range
             </option>
@@ -115,7 +116,7 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
               key={m}
               className="cursor-pointer rounded-full border border-border px-4 py-2 text-sm has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-accent-foreground has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring"
             >
-              <input type="radio" name="method" value={m} defaultChecked={i === 0} className="sr-only" />
+              <input type="radio" name="method" value={m} defaultChecked={v.method ? v.method === m : i === 0} className="sr-only" />
               {m}
             </label>
           ))}
@@ -128,7 +129,7 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
       </fieldset>
 
       <Field id="message" label="Project details" required error={e.message}>
-        <textarea id="message" name="message" rows={5} required className={cn(inputClass, 'resize-y')} placeholder="Tell us about your business and goals" {...aria('message')} />
+        <textarea id="message" name="message" rows={5} defaultValue={v.message} required className={cn(inputClass, 'resize-y')} placeholder="Tell us about your business and goals" {...aria('message')} />
       </Field>
 
       <div aria-hidden className="absolute -left-[9999px]">
@@ -140,7 +141,7 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
 
       <div className="flex flex-col gap-2">
         <label className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
-          <input type="checkbox" name="consent" className="mt-1 size-4 accent-[var(--accent)]" {...aria('consent')} />
+          <input type="checkbox" name="consent" defaultChecked={v.consent === 'on'} className="mt-1 size-4 accent-[var(--accent)]" {...aria('consent')} />
           <span>
             I agree that Digiventra may contact me about this enquiry, as described in the{' '}
             <Link href="/privacy-policy" className="text-foreground underline underline-offset-4">

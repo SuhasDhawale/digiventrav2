@@ -10,6 +10,20 @@ export type ContactState = {
   status: 'idle' | 'success' | 'error'
   message?: string
   errors?: Partial<Record<string, string>>
+  /** Echoed back on errors so React 19's automatic form reset does not wipe what the visitor typed. */
+  values?: Record<string, string>
+}
+
+const fieldNames = ['name', 'business', 'phone', 'email', 'service', 'budget', 'method', 'message'] as const
+
+function echoValues(formData: FormData) {
+  const values: Record<string, string> = {}
+  for (const key of fieldNames) {
+    const v = formData.get(key)
+    if (typeof v === 'string') values[key] = v.slice(0, 2000)
+  }
+  if (formData.get('consent')) values.consent = 'on'
+  return values
 }
 
 const serviceNames: [string, ...string[]] = ['Not sure yet', ...services.map((s) => s.name)]
@@ -63,12 +77,22 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
       const key = String(issue.path[0])
       errors[key] ??= issue.message
     }
-    return { status: 'error', message: 'Please check the highlighted fields.', errors }
+    return {
+      status: 'error',
+      message: 'Please check the highlighted fields.',
+      errors,
+      values: echoValues(formData),
+    }
   }
 
+  const values = echoValues(formData)
   const ip = (await headers()).get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown'
   if (rateLimited(ip)) {
-    return { status: 'error', message: 'Too many messages in a short time. Please try again later or WhatsApp us.' }
+    return {
+      status: 'error',
+      message: 'Too many messages in a short time. Please try again later or WhatsApp us.',
+      values,
+    }
   }
 
   if (!mailConfigured()) {
@@ -76,6 +100,7 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
     return {
       status: 'error',
       message: 'Our form is temporarily unavailable. Please WhatsApp or call us instead.',
+      values,
     }
   }
 
@@ -124,6 +149,7 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
     return {
       status: 'error',
       message: 'We could not send your message right now. Please WhatsApp or call us instead.',
+      values,
     }
   }
 

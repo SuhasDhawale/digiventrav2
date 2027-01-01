@@ -12,7 +12,7 @@ export function ServicesGrid({ showHeading = true }: { showHeading?: boolean }) 
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <SectionHeading
               eyebrow="What we do"
-              title={<span id="services-title">Eight ways we grow your business</span>}
+              title={<span id="services-title">Everything you need to grow online</span>}
             />
             <Link href="/services" className="link-underline shrink-0 font-semibold">
               View all services
@@ -21,7 +21,8 @@ export function ServicesGrid({ showHeading = true }: { showHeading?: boolean }) 
         )}
         <ul className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
           {services.map((s, i) => (
-            <Reveal as="li" key={s.slug} delay={(i % 4) * 80} className="bg-background">
+            <Reveal as="li" key={s.slug} delay={(i % 4) * 80} className={`bg-background ${i === services.length - 1 && services.length % 2 === 1 ? 'sm:col-span-2' : ''}`}
+            >
               <Link
                 href={`/services/${s.slug}`}
                 className="group relative flex h-full min-h-72 flex-col justify-between gap-8 overflow-hidden p-7 transition-colors hover:bg-card"

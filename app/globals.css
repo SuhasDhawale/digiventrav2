@@ -147,6 +147,20 @@
   animation: rise-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
 @keyframes flow-dash {
   to {
     stroke-dashoffset: -40;
@@ -176,6 +190,7 @@
     transition: none;
   }
   .rise-line,
+  .fade-up,
   .flow-line,
   .marquee {
     animation: none;

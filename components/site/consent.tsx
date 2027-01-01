@@ -88,7 +88,7 @@ export function ConsentProvider({ children }: { children: React.ReactNode }) {
           role="dialog"
           aria-labelledby="consent-title"
           aria-describedby="consent-desc"
-          className="glass fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-2xl rounded-xl border border-border p-5 shadow-2xl md:bottom-6"
+          className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-h-[85dvh] max-w-2xl overflow-y-auto rounded-xl border border-border bg-card p-4 shadow-2xl sm:p-5 md:bottom-6"
         >
           <h2 id="consent-title" className="font-display text-base font-semibold">
             Your privacy, your choice
