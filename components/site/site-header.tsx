@@ -8,6 +8,7 @@ import { Menu, X } from 'lucide-react'
 import { mainNav, site, whatsappLink } from '@/lib/site'
 import { cn } from '@/lib/utils'
 import { TrackedLink } from './tracked-link'
+import { ThemeSwitch, ThemeToggle } from './theme-toggle'
 import { WhatsAppIcon } from './brand-icons'
 
 export function SiteHeader() {
@@ -43,7 +44,7 @@ export function SiteHeader() {
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500',
         scrolled || open
-          ? 'glass border-b border-border'
+          ? 'border-b border-border bg-background/95 backdrop-blur-md'
           : 'border-b border-transparent bg-transparent',
       )}
     >
@@ -85,6 +86,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle className="hidden sm:flex" />
           <TrackedLink
             href={whatsappLink()}
             event="whatsapp_click"
@@ -153,6 +155,10 @@ export function SiteHeader() {
             >
               <WhatsAppIcon className="size-5" /> Chat on WhatsApp
             </TrackedLink>
+          </div>
+          <div className="mt-6 flex items-center justify-between gap-4 border-t border-border pt-6 sm:hidden">
+            <span className="text-sm font-medium text-muted-foreground">Appearance</span>
+            <ThemeSwitch />
           </div>
         </nav>
       )}

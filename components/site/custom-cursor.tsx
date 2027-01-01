@@ -53,7 +53,7 @@ export function CustomCursor() {
     <div
       ref={ref}
       aria-hidden
-      className="pointer-events-none fixed left-0 top-0 z-[70] hidden size-8 rounded-full border border-accent/70 mix-blend-screen transition-[width,height,background-color] duration-200 data-[hover=true]:size-14 data-[hover=true]:bg-accent/10"
+      className="pointer-events-none fixed left-0 top-0 z-[70] hidden size-8 rounded-full border border-accent/70 dark:mix-blend-screen transition-[width,height,background-color] duration-200 data-[hover=true]:size-14 data-[hover=true]:bg-accent/10"
     />
   )
 }

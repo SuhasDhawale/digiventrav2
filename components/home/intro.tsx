@@ -5,8 +5,8 @@ export function Intro() {
   const words = services.map((s) => s.name)
   return (
     <section aria-labelledby="intro-title" className="border-y border-border">
-      <div className="marquee overflow-hidden border-b border-border py-5" aria-hidden>
-        <div className="marquee-track flex w-max gap-10 whitespace-nowrap font-display text-2xl font-bold uppercase text-muted-foreground/60">
+      <div className="overflow-hidden border-b border-border py-5" aria-hidden>
+        <div className="marquee flex w-max gap-10 whitespace-nowrap font-display text-2xl font-bold uppercase text-muted-foreground/60">
           {[...words, ...words].map((w, i) => (
             <span key={i} className="flex items-center gap-10">
               {w}
